@@ -1,54 +1,67 @@
 # 微信表情包导出助手 · WeChat GIF Picker
 
-在 **Codex** 或 **腾讯 WorkBuddy** 里预览电脑上保存的微信表情，按编号导出完整 GIF，自动裁掉固定黑边。
+**在对话里挑表情，按编号导出完整 GIF，自动裁掉固定黑边。**
+
+一个给 AI 智能体用的本地表情选图工具。支持微信表情和普通 GIF，也能把 FFmpeg 可直接读取的 **WXGF** 转成 GIF。
 
 ![微信表情包导出助手，1 号是奶龙，2 号是点赞的猫咪](assets/cover.jpg)
 
 ## 使用示例
 
-想找一张点赞的猫咪，记不清文件名？把表情所在的文件夹告诉助手。
+记不清表情的文件名？把文件夹告诉助手。
 
-> 用微信表情包导出助手，给我看看桌面「微信表情」文件夹里的动图。
+> 帮我预览桌面「微信表情」文件夹里的动图。
 
-助手会发来一张带编号的动图预览。如果点赞的猫咪是 2 号，就这样回复。
+助手会生成一张带编号的动图预览。比如 1 号是奶龙，2 号是点赞的猫咪。想两张都留下，就这样回复。
 
-> 把 2 号存成 GIF，放到桌面。
+> 把 1 号和 2 号存成 GIF，放到桌面。
 
-预览只播放开头约 3 秒，**导出时会保留整段动画**。原文件不会被修改。
+如果刚在对话里选中了那张奶龙，这句话就够了。
+
+> 帮我导出刚刚的奶龙 GIF。
+
+预览只播放开头约 3 秒，**导出会保留整段动画**。原文件不会被修改。
 
 | 想做什么 | 直接说 |
 | --- | --- |
 | 继续找 | 下一页。 |
-| 一次导出多张 | 把 1 号和 2 号都存到桌面的「常用表情」里。 |
+| 转换格式 | 把这个 WXGF 文件转成 GIF。 |
+| 去掉黑边 | 帮我把这张 GIF 的黑边裁掉，另存一份。 |
 | 保留原画布 | 导出 2 号，保留黑边。 |
-| 已经有选好的 GIF | 帮我把这张 GIF 的黑边裁掉，另存一份。 |
+
+## 哪些智能体可以用？
+
+只要智能体能读写你指定的本地文件、运行 **Python 3.9+** 和 **FFmpeg**，就可以调用这个工具。无需额外配置 API 密钥。
+
+下方提供 **Codex、Claude Code、OpenCode、腾讯 WorkBuddy** 的安装说明。其他智能体也可以直接运行脚本。
 
 ## 安装
 
-这个 Skill 用 **Python 3.9+** 和 **FFmpeg** 处理动图。下面的安装提示会让助手一起检查这两个工具，无需额外配置 API 密钥。
-
-### Codex
-
-复制下面这段话发给 Codex。
+把下面这段话发给能访问 GitHub 和本机文件的智能体。
 
 ```text
-请把这个 Skill 安装到我的个人技能目录，并按 SKILL.md 检查运行环境。
+请帮我安装「微信表情包导出助手」并检查 Python 和 FFmpeg 能否使用。
 https://github.com/pjcoding/wechat-gif-picker
+如果需要手动导入，请把它做成本地技能包放到桌面，告诉我从哪里导入。
 ```
-
-### 腾讯 WorkBuddy
-
-如果你还没有本地技能包，先把下面这段话发给 WorkBuddy。
-
-```text
-请把这个仓库打包成可导入 WorkBuddy 的本地技能包，放到桌面。
-把 SKILL.md 和 scripts 放在包的根目录，并按 SKILL.md 检查运行环境。
-https://github.com/pjcoding/wechat-gif-picker
-```
-
-在桌面端打开 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选中桌面上的技能包。
 
 装好后，新开一个能访问表情文件夹的对话，试试上面的例子。
+
+<details>
+<summary>各平台的安装位置和导入方式</summary>
+
+手动安装时，将包含 `SKILL.md` 和 `scripts/` 的整个文件夹命名为 `wechat-gif-picker`。`~` 表示当前用户的主目录。
+
+| 智能体 | 个人技能目录或导入入口 |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/wechat-gif-picker/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/wechat-gif-picker/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `~/.config/opencode/skills/wechat-gif-picker/` |
+| [腾讯 WorkBuddy](https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 桌面端打开 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选择本地技能包。包的根目录应包含 `SKILL.md` 和 `scripts/`。 |
+
+其他支持 [Agent Skills](https://agentskills.io/specification) 的工具可以按各自的规则导入。如果没有技能安装入口，也可以把仓库放在本地，请智能体阅读 [SKILL.md](SKILL.md)，按里面的步骤运行脚本。
+
+</details>
 
 ## 常见问题
 
