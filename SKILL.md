@@ -4,7 +4,7 @@ description: 预览用户指定的本地微信表情文件夹，在聊天里按�
 license: MIT
 ---
 
-# 微信表情包助手
+# 微信表情包导出助手
 
 用聊天完成选图。命令中的 `scripts/pick.py` 相对本 Skill 目录，运行时用脚本绝对路径。需要 Python 3.9+ 和 FFmpeg，支持用环境变量 `FFMPEG` 指向可执行文件。无需 API 密钥或后台服务。
 
