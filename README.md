@@ -1,22 +1,30 @@
-# 微信表情选图与导出 · WeChat GIF Picker
+# 微信表情包助手 · WeChat GIF Picker
 
-![微信表情选图，两张原创贴纸分别标着 01 和 02](assets/cover.jpg)
+![微信表情包助手，编号 01 的青梨和编号 02 的粉色信封](assets/cover.jpg)
 
-想找一张动图，却只看到一排看不懂的文件名？把这个技能装进 **Codex** 或 **腾讯 WorkBuddy**，告诉助手表情存在哪个文件夹，它就能把动图排好、标上编号。你只要说「我要第几张」，就能拿到完整的 GIF。
+**看预览，报编号，一句话导出 GIF。**
+
+打开 **Codex** 或 **腾讯 WorkBuddy**，告诉它你的表情存在哪个文件夹。助手会把动图排好、标上编号。看中哪张，直接在对话里报编号就行。
+
+> 我要第 2 张，帮我去掉黑边，保存成 GIF。
+
+助手会另存完整动图，保留原文件。已经知道要哪张？直接把那张 GIF 发给助手就行。
+
+[我用 Codex](#我用-codex) · [我用腾讯 WorkBuddy](#我用腾讯-workbuddy) · [下载技能 ZIP](https://github.com/pjcoding/wechat-gif-picker/archive/refs/heads/main.zip)
 
 ## 第一次选表情
 
 1. 把已经保存到电脑的表情放在同一个文件夹里，把文件夹路径发给助手。
-2. 说 **「用微信表情选图，给我看看这个文件夹里的动图。」** 每页最多 8 张，每张预览开头约 3 秒。想继续看就说「下一页」。
+2. 说 **「用微信表情包助手给我看看这个文件夹里的动图。」** 每页最多 8 张，每张预览开头约 3 秒。想继续看就说「下一页」。
 3. 看中哪张就报编号，例如 **「导出这一页的第 2 和第 5 张，去掉黑边，告诉我存在哪儿了。」** 导出的是整段动画。想留黑边，就说「保留原尺寸」。
 
 ## 把技能装进你的助手
 
 ### 我用 Codex
 
-把下面这段话复制到能访问本机文件的 Codex 对话里：
+把下面这段话复制到能访问本机文件的 Codex 对话里。
 
-> 请从 https://github.com/pjcoding/wechat-gif-picker 安装微信表情选图技能到我的个人技能目录。请检查本机是否有 Python 3.9 或更高版本和 FFmpeg，缺什么就告诉我。
+> 请从 https://github.com/pjcoding/wechat-gif-picker 安装「微信表情包助手」到我的个人技能目录。请检查本机是否有 Python 3.9 或更高版本和 FFmpeg，缺什么就告诉我。
 
 装好后新开一个对话，输入「用 $wechat-gif-picker 预览我的表情文件夹」。喜欢手动安装的话，也可以把含有 SKILL.md 和 scripts 的整个目录放到 `~/.agents/skills/wechat-gif-picker/`。[Codex 技能说明](https://developers.openai.com/codex/skills/)
 
@@ -24,7 +32,7 @@
 
 1. [下载技能 ZIP](https://github.com/pjcoding/wechat-gif-picker/archive/refs/heads/main.zip) 并解压，找到同时包含 `SKILL.md` 和 `scripts` 的文件夹。
 2. 在 WorkBuddy 桌面端打开 **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**，选择这个文件夹。若窗口要求选择 ZIP，把该文件夹里的文件一起压成 ZIP 后上传。
-3. 打开能访问表情文件夹的本地工作区，告诉助手「用 wechat-gif-picker 预览这个文件夹里的表情」。第一次使用可以先问「帮我检查这台电脑有没有 Python 3.9 或更高版本和 FFmpeg」。[WorkBuddy 技能说明](https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+3. 打开能访问表情文件夹的本地工作区，告诉助手「用微信表情包助手预览这个文件夹里的表情」。第一次使用可以先问「帮我检查这台电脑有没有 Python 3.9 或更高版本和 FFmpeg」。[WorkBuddy 技能说明](https://wb.tencentbuddy.com/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
 
 Python 和 FFmpeg 是在电脑上读取、处理动图的工具，装好后就可以直接在对话里选图。这个技能无需单独配置 API 密钥。
 
