@@ -1,0 +1,26 @@
+# Local runtime and editors
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# User media and generated selections
+*.gif
+*.wxgf
+*.hevc
+*.dat
+*.zip
+selection.json
+manifest.json
+preview-*/
+.pick-*/
+.gif-trim-*/
+stickers/
+work/
+exports/
+wechat_stickers/

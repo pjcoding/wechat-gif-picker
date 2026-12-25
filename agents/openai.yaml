@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信表情选图与导出"
+  short_description: "预览本地微信动图，按编号挑选表情，导出 GIF 并自动裁掉固定黑边"
+  default_prompt: "用 $wechat-gif-picker 给我看这个文件夹的编号动图预览，我选好后再导出并去黑边。"
